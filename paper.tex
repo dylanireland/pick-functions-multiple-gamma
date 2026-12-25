@@ -1,0 +1,342 @@
+% Multiple gamma functions, Pick functions and Bernstein functions. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Multiple gamma functions, Pick functions and Bernstein functions}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Multiple gamma functions and Pick functions]{Multiple gamma functions, Pick functions and Bernstein functions}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{33B15, 30E20, 26A48}
+\keywords{multiple gamma function, Barnes G-function, Pick function, complete Bernstein function}
+
+\begin{document}
+
+\begin{abstract}
+Let $G_1=\Gamma$, let $G_2$ be the Barnes $G$-function, and let $G_n$ be the multiple gamma function of order $n$, so that
+$G_n(z+1)=G_{n-1}(z)G_n(z)$. Das and Swaminathan conjectured that $\log G_n(z+1)/(z^n\operatorname{Log}z)$ is a Pick
+function for every $n$, and asked whether it is a Bernstein function. The conjecture is true for $n\le2$, by results of
+Berg and Pedersen, and false for $n=3$, as Das, Pedersen and Swaminathan found. We determine all real monic polynomials $Q$
+of degree $n$ for which $\log G_n(z+1)/(Q(z)\operatorname{Log}z)$ is a Pick function: the zeros of $Q$ have to be numbers
+$c_1,\dots,c_n$ with $c_1=0\le c_2\le2\le c_3\le3\le\dots\le c_n\le n$. So the conjecture is false for all $n\ge3$. Exactly one
+of these quotients is a Bernstein function. It belongs to $Q(z)=z(z-2)(z-3)\cdots(z-n)$, and it is even a complete Bernstein
+function, with an explicit density.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The multiple gamma functions $G_n$ begin with $G_0(z)=z$ and $G_1=\Gamma$. For $n\ge1$, $G_n$ is the only meromorphic
+function in $\CC$ with
+\begin{equation}\label{eq:def}
+  G_n(z+1)=G_{n-1}(z)G_n(z),\qquad G_n(1)=1,\qquad\frac{d^{n+1}}{dx^{n+1}}\log G_n(x)\ge0\quad(x\ge1),
+\end{equation}
+see Vign\'eras \cite{Vi} and \cite[Lemma 2.1]{DS}. The function $G_2$ is the $G$-function of Barnes. Some values:
+
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$m$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+\midrule
+$G_1(m)$ & $1$ & $1$ & $2$ & $6$ & $24$ & $120$\\
+$G_2(m)$ & $1$ & $1$ & $1$ & $2$ & $12$ & $288$\\
+$G_3(m)$ & $1$ & $1$ & $1$ & $1$ & $2$ & $24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+Let $\Log$ be the principal logarithm, and let $\log G_n(z+1)$ be the branch that is real for $z>-1$. Let $\HH$ be the upper
+half plane. We consider functions that are real on $(0,\infty)$ and holomorphic in $\CC\setminus(-\infty,0]$, except for poles
+on $(0,\infty)$. Such a function $f$ is called a \emph{Pick function} if $\im f\ge0$ in $\HH$. A function
+$f\colon(0,\infty)\to[0,\infty)$ is a \emph{Bernstein function} if $(-1)^{k-1}f^{(k)}\ge0$ for all $k\ge1$, and a
+\emph{complete Bernstein function} if $f(x)=a+bx+\int_0^\infty\frac x{t+x}\,d\sigma(t)$ with $a,b\ge0$ and a positive measure
+$\sigma$. Every complete Bernstein function is a Bernstein function and a Pick function.
+
+Berg and Pedersen \cite{BP1,BP2} proved that $\log\Gamma(z+1)/(z\Log z)$ is a Pick function and a Bernstein function, and
+Pedersen \cite{Pe1} proved that $\log G_2(z+1)/(z^2\Log z)$ is a Pick function. Das and Swaminathan \cite{DS} conjectured
+that
+\[
+  f_n(z)=\frac{\log G_n(z+1)}{z^n\Log z}
+\]
+is a Pick function for every $n\ge1$, with an explicit integral formula, and asked whether it is a Bernstein function. For
+$n=3$, however, this is false because of the behavior near $0$. This was noticed by Das, Pedersen and Swaminathan \cite{DPS},
+who showed that $(\log G_3(z+1)-G_3'(1)z)/(z^3\Log z)+G_3'(1)/(z-1)$ is a Pick function. They remark that a similar
+modification is needed for larger $n$.
+
+We change the denominator instead. In the table, the row of $G_n$ begins with $n+1$ ones, and this is so for all $n$ by
+\eqref{eq:def}. So $\log G_n(z+1)$ vanishes for $z=0,1,\dots,n$. One of these numbers, $1$, is also a zero of $\Log z$. This
+suggests dividing by $z(z-2)(z-3)\cdots(z-n)$ and not by $z^n$. For $t\ge1$ let $N_n(t)=\binom{\lfloor t\rfloor+n-1}n$, and
+let $N_n(t)=0$ for $t<1$.
+
+\begin{theorem}\label{thm:formula}
+For $n\ge0$ and $z\in\CC\setminus(-\infty,-1]$ we have
+\[
+  \log G_n(1+z)=z(z-1)\cdots(z-n)\int_1^\infty\frac{N_n(t)}{t(t+1)\cdots(t+n)}\,\frac{dt}{t+z}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge1$ and
+\[
+  F_n(z)=\frac{\log G_n(z+1)}{z(z-2)(z-3)\cdots(z-n)\Log z},\qquad
+  r_n(t)=\frac{N_n(t)\log t+(-1)^{n-1}\log|G_n(1-t)|}{t(t+2)(t+3)\cdots(t+n)(\log^2t+\pi^2)}.
+\]
+Then $r_n(t)>0$ for all $t>0$ that are not integers, $\int_0^\infty r_n(t)\,dt/t=1/n!$, and
+\[
+  F_n(z)=\int_0^\infty\frac z{t+z}\,\frac{r_n(t)}t\,dt\qquad(z\in\CC\setminus(-\infty,0]).
+\]
+So $F_n$ is a complete Bernstein function and a Pick function. It increases from $0$ to $1/n!$ on $(0,\infty)$.
+\end{theorem}
+
+For $n=1$ the products in the denominators are $z\Log z$ and $t(\log^2t+\pi^2)$, and this is the theorem of Berg and
+Pedersen. The next theorem describes all denominators of the same kind that are possible.
+
+\begin{theorem}\label{thm:all}
+Let $n\ge1$, let $Q$ be a monic polynomial of degree $n$ with real coefficients, and let
+$f_Q(z)=\log G_n(z+1)/(Q(z)\Log z)$.
+\begin{enumerate}
+\item[(a)] $f_Q$ is a Pick function if and only if $Q$ has real zeros $c_1\le c_2\le\dots\le c_n$ with
+\[
+  c_1=0,\qquad0\le c_2\le2,\qquad i-1\le c_i\le i\quad(3\le i\le n).
+\]
+\item[(b)] $f_Q$ is a Bernstein function if and only if $Q(z)=z(z-2)(z-3)\cdots(z-n)$.
+\end{enumerate}
+\end{theorem}
+
+For $Q(z)=z^n$ the condition in (a) is true for $n\le2$ and false for $n\ge3$. So $f_n$ is a Pick function exactly for
+$n\le2$, and it is a Bernstein function exactly for $n=1$. This answers both questions of \cite{DS}. For $n=2$ the
+polynomials in (a) are $z(z-c)$ with $0\le c\le2$, and $c=0$ is the theorem of Pedersen.
+
+The proof of Theorem~\ref{thm:main} uses the contour integral of Berg and Pedersen \cite{BP3}. The formula of
+Theorem~\ref{thm:formula} replaces their estimates of the gamma function, and it makes the sign of $r_n$ visible.
+
+\section{Proof of Theorem~\ref{thm:formula}}\label{sec:formula}
+
+Let $q_n(t)=N_n(t)/(t(t+1)\cdots(t+n))$ and, for $z\in\CC\setminus(-\infty,-1]$,
+\[
+  S_n(z)=\int_1^\infty\frac{q_n(t)}{t+z}\,dt,\qquad H_n(z)=z(z-1)\cdots(z-n)\,S_n(z).
+\]
+As $N_n(t)\le t(t+1)\cdots(t+n-1)/n!$, we have $0\le q_n(t)\le1/(n!\,t)$, and the integral converges. We have
+$H_0(z)=\int_1^\infty(\frac1t-\frac1{t+z})\,dt=\Log(1+z)=\log G_0(1+z)$. Let $n\ge1$. We show first that
+\begin{equation}\label{eq:H}
+  H_n(z+1)-H_n(z)=H_{n-1}(z).
+\end{equation}
+We divide this by $z(z-1)\cdots(z-n+1)$. Then the claim is $(z+1)S_n(z+1)-(z-n)S_n(z)=S_{n-1}(z)$. As $q_n=0$ on $(0,1)$, we have
+$S_n(z+1)=\int_1^\infty q_n(t-1)/(t+z)\,dt$. We write $z+1=(t+z)-(t-1)$ and $z-n=(t+z)-(t+n)$ under the integrals. The left side
+is
+\[
+  \int_1^\infty\bigl(q_n(t-1)-q_n(t)\bigr)\,dt+\int_1^\infty\frac{(t+n)q_n(t)-(t-1)q_n(t-1)}{t+z}\,dt.
+\]
+The first integral is the limit of $-\int_{T-1}^Tq_n(t)\,dt$ for $T\to\infty$, which is $0$. In the second one,
+\[
+  (t+n)q_n(t)-(t-1)q_n(t-1)=\frac{N_n(t)-N_n(t-1)}{t(t+1)\cdots(t+n-1)}=q_{n-1}(t),
+\]
+because $N_n(t)-N_n(t-1)=N_{n-1}(t)$ by Pascal's rule. This proves \eqref{eq:H}.
+
+Now assume that $\exp H_{n-1}(z)=G_{n-1}(1+z)$, and let $g(z)=\exp H_n(z-1)$. By \eqref{eq:H}, $g(z+1)=G_{n-1}(z)g(z)$. This equation
+also continues $g$ to a meromorphic function in $\CC$. We have $g(1)=1$ because $H_n(0)=0$. For fixed $t$ the polynomial
+$z(z-1)\cdots(z-n)$ has the value $(-1)^{n+1}t(t+1)\cdots(t+n)$ at $z=-t$. So
+\[
+  \frac{z(z-1)\cdots(z-n)}{t(t+1)\cdots(t+n)}\cdot\frac1{t+z}=\frac{(-1)^{n+1}}{t+z}+\text{a polynomial in $z$ of degree $n$},
+\]
+and $H_n^{(n+1)}(x)=(n+1)!\int_1^\infty N_n(t)(t+x)^{-n-2}\,dt>0$ for $x>-1$. Hence $g$ has the properties \eqref{eq:def}, and
+$g=G_n$.\qed
+
+\section{The sign of the density}\label{sec:sign}
+
+Let $t>0$ be not an integer, and let $z\to-t$ in $\HH$. Then $S_n(z)$ tends to a real number minus $i\pi q_n(t)$, and
+$z(z-1)\cdots(z-n)$ tends to $(-1)^{n+1}t(t+1)\cdots(t+n)$. Since $\exp H_n(z)=G_n(1+z)$, we get
+\begin{equation}\label{eq:boundary}
+  \log G_n(1+z)\to\log|G_n(1-t)|+(-1)^ni\pi N_n(t)\qquad(z\to-t,\ z\in\HH).
+\end{equation}
+Let $E_n(t)=N_n(t)\log t+(-1)^{n-1}\log|G_n(1-t)|$ be the numerator of $r_n(t)$.
+
+\begin{lemma}\label{lem:sign}
+We have $E_n(t)>0$ for all $n\ge1$ and all $t>0$ that are not integers.
+\end{lemma}
+
+\begin{proof}
+For $0<t<1$ we have $N_n(t)=0$, and Theorem~\ref{thm:formula} with $z=-t$ gives
+$E_n(t)=t(t+1)\cdots(t+n)\int_1^\infty q_n(u)/(u-t)\,du>0$. Let $t>1$. Then $E_0(t)=\log t-\log(t-1)>0$. For $n\ge1$ we have
+$G_n(2-t)=G_{n-1}(1-t)G_n(1-t)$, so
+\[
+  (-1)^{n-1}\log|G_n(1-t)|=(-1)^{n-1}\log|G_n(1-(t-1))|+(-1)^{n-2}\log|G_{n-1}(1-t)|.
+\]
+Together with $N_n(t)=N_n(t-1)+N_{n-1}(t)$ this gives
+\[
+  E_n(t)=E_n(t-1)+E_{n-1}(t)+N_n(t-1)\log\frac t{t-1}.
+\]
+The claim follows by induction on $n$ and, for fixed $n$, on $\lfloor t\rfloor$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+Let $n\ge1$. By Theorem~\ref{thm:formula},
+\begin{equation}\label{eq:F}
+  F_n(z)=\frac{z-1}{\Log z}\,S_n(z).
+\end{equation}
+This is holomorphic in $\CC\setminus(-\infty,0]$, because $\Log$ has only one zero there, a simple one at $1$. If $z\to-t$ in
+$\HH$, then $z(z-2)\cdots(z-n)\to(-1)^nt(t+2)\cdots(t+n)$ and $\Log z\to\log t+i\pi$. With \eqref{eq:boundary} we get for all
+$t>0$ that are not integers
+\begin{equation}\label{eq:jump}
+  \im F_n(z)\to\pi\,r_n(t)\qquad(z\to-t,\ z\in\HH).
+\end{equation}
+In the following $C$ stands for constants that depend only on $n$.
+
+\emph{Large circles.} Let $r=k+\frac12$ with an integer $k\ge1$, and let $|z|=r$ and $\im z\ge0$, where for $z=-r$ we take the
+limit from $\HH$. For $k<t<k+1$ the function $q_n(t)$ is a rational function of $t$ without poles near this interval. The point
+$w=-z$ is in the closed lower half plane. So in $S_n(z)$ we may replace the segment $|t-r|\le\frac14$ of the path of
+integration by the half circle above it. On the half circle $|q_n(t)|\le C/r$ and $|t-w|\ge\frac1{10}$. The second inequality is
+clear if $|w-r|\le\frac18$ or $|w-r|\ge1$. Otherwise it follows from $|t-w|\ge|\im w|$, because $|w|=r$ gives
+$r-\re w=|w-r|^2/(2r)\le\frac13|w-r|$. On the rest of the path $|t+z|\ge|t-r|\ge\frac14$. So
+\[
+  |S_n(z)|\le\frac Cr+\int_{t\ge1,\,|t-r|\ge1/4}\frac{dt}{t\,|t-r|}\le\frac{C\log r}r,
+\]
+and \eqref{eq:F} gives $|F_n(z)|\le C$ on all these circles, since $|\Log z|\ge\log r$ and $F_n(\bar z)=\overline{F_n(z)}$.
+
+\emph{Limits.} Let $z=\varrho e^{iv}$ with a fixed $v\in(-\pi,\pi)$ and $\varrho\to\infty$. As $q_n(t)=1/(n!\,t)+O(t^{-2})$ and
+$|t+z|\ge(t+\varrho)\cos(v/2)$, we have $S_n(z)=\Log(1+z)/(n!\,z)+O(1/\varrho)$ and $F_n(z)\to1/n!$. For $z\to0$ the function $S_n$
+stays bounded, and $F_n(z)\to0$. Near $-j$ with $j=1,2,\dots$ we have $F_n(z)=O(1+|\log|z+j||)$, and at all other points of
+$(-\infty,0)$ the function $F_n$ has continuous extensions from both sides.
+
+\emph{The contour integral.} We apply Cauchy's formula to $F_n$ on the circle of radius $r=k+\frac12$, cut along the negative
+axis, with a small circle around $0$. For $k\to\infty$ the contribution of the large circle tends to $1/n!$ by dominated
+convergence, and the contribution of the small circle tends to $0$ with its radius. By \eqref{eq:jump} the two sides of the cut
+contribute $-\int_0^rr_n(t)/(t+z)\,dt$. So for all $z\in\CC\setminus(-\infty,0]$
+\[
+  F_n(z)=\frac1{n!}-\lim_{k\to\infty}\int_0^{k+1/2}\frac{r_n(t)}{t+z}\,dt=\frac1{n!}-\int_0^\infty\frac{r_n(t)}{t+z}\,dt,
+\]
+where the last integral converges because $r_n>0$ by Lemma~\ref{lem:sign} and the limit exists for $z=1$. For $z\to0$ on the
+positive axis we get $\int_0^\infty r_n(t)\,dt/t=1/n!$, and $\frac1t-\frac1{t+z}=\frac z{t(t+z)}$ gives the formula of the
+theorem. The rest is clear, because $\im\frac z{t+z}=t\im z/|t+z|^2>0$ in $\HH$.\qed
+
+\medskip
+\emph{Remark.} For $a>1$ the same proof shows that $F_n(z)\Log z/\Log(az)$ is a Pick function, as in \cite{BP3} for $n=1$. In the density,
+$E_n(t)$ is replaced by $E_n(t)+N_n(t)\log a$ and $\log^2t$ by $\log^2(at)$. The simple pole at $\frac1a$ contributes
+$\frac1a(\frac1a-1)S_n(\frac1a)/(z-\frac1a)$, which is a Pick function, too.
+
+\section{Proof of Theorem~\ref{thm:all}}\label{sec:all}
+
+Let $P(z)=z(z-2)(z-3)\cdots(z-n)$ and $R=P/Q$. Then $f_Q=F_nR$, and $R$ tends to $1$ at infinity. By Theorem~\ref{thm:main} we
+have $F_n(z)=\int_0^\infty\frac z{t+z}\,d\sigma(t)$ with a finite positive measure $\sigma$. So $F_n>0$ on $(0,\infty)$ and
+$\im F_n>0$ in $\HH$.
+
+\emph{Step 1.} We show that $f_Q$ is a Pick function if and only if
+\begin{equation}\label{eq:R}
+  R(z)=1-\sum_i\frac{A_i}{z-c_i}\quad\text{with finitely many different $c_i\ge0$ and $A_i>0$.}
+\end{equation}
+If \eqref{eq:R} holds, then $f_Q$ is the sum of $F_n$ and the functions $-A_iF_n(z)/(z-c_i)$. For $c\ge0$ we have
+\[
+  -\frac1{z-c}\cdot\frac z{t+z}=-\frac1{t+c}\Bigl(\frac t{t+z}+\frac c{z-c}\Bigr),
+\]
+and $-1/(t+z)$ and $-1/(z-c)$ are Pick functions. So $f_Q$ is a Pick function.
+
+Let $f_Q$ be a Pick function. As $F_n$ has no zeros in $\HH$, all poles of $R$ are real. By the lemma of Schwarz and Pick, the
+hyperbolic distance of $f_Q(x+iy)$ and $f_Q(x+i)$ is at most $\log(1/y)$ for real $x$ and $0<y<1$. So
+\begin{equation}\label{eq:growth}
+  y\,|f_Q(x+iy)|\ \text{ is bounded for $0<y<1$, for every fixed real $x$.}
+\end{equation}
+Let $c>0$ be a pole of $R$. As $F_n(c)>0$, it is a pole of $f_Q$ of the same order. By \eqref{eq:growth} it is simple, and $\im
+f_Q\ge0$ in $\HH$ shows that its residue is negative. So $R$ has a negative residue at $c$, too. By \eqref{eq:jump}, $\im
+f_Q(z)\to\pi r_n(t)R(-t)$ for $z\to-t$ in $\HH$, if $t>0$ is not an integer and $-t$ is not a pole of $R$. So $R\ge0$ on
+$(-\infty,0)$. A pole $-t_0<0$ of $R$ would therefore have an even order. This contradicts \eqref{eq:growth}, because
+$|F_n(-t_0+iy)|$ does not tend to $0$ for $y\to0$: its limit is at least $\pi r_n(t_0)$ if $t_0$ is not an integer, and
+otherwise it is infinite, because $q_n$ has a jump at $t_0$. Finally $F_n(iy)\log y$ has a limit different from $0$ for $y\to0$ by
+\eqref{eq:F}. So \eqref{eq:growth} shows that a pole of $R$ at $0$ is simple, and $R\ge0$ on $(-\infty,0)$ shows that its
+residue is negative. As $R$ tends to $1$ at infinity, this proves \eqref{eq:R}.
+
+\emph{Step 2.} We cancel the common zeros of $P$ and $Q$. Let $p_1<\dots<p_k$ be the zeros of $P$ that remain, and
+$c_1\le\dots\le c_k$ those of $Q$, if they are real. Then \eqref{eq:R} is equivalent to
+\begin{equation}\label{eq:strict}
+  0\le c_1<p_1<c_2<p_2<\dots<c_k<p_k.
+\end{equation}
+Indeed, if \eqref{eq:R} holds, then $R$ increases between its poles, so it has exactly one zero between two neighboring poles and
+one to the right of the last pole. These are $k$ zeros, hence all. If \eqref{eq:strict} holds, then the residue of $R$ at $c_i$ is
+$\prod_j(c_i-p_j)/\prod_{j\ne i}(c_i-c_j)$, which has $k-i+1$ negative factors in the numerator and $k-i$ in the denominator.
+
+Let $\delta(x)$ be the number of zeros of $Q$ in $(-\infty,x]$ minus the number of zeros of $P$ in $(-\infty,x]$, with
+multiplicities. This function is the same before and after the cancellation, and \eqref{eq:strict} says that all zeros of $Q$ are
+real and not negative and that $\delta$ has only the values $0$ and $1$. As the zeros of $P$ are $0,2,3,\dots,n$, this is the
+condition of the theorem on the zeros of $Q$ before the cancellation. This proves (a).
+
+\emph{Step 3.} Let $f_Q$ be a Bernstein function. Then $R=f_Q/F_n$ is not negative and has no poles on $(0,\infty)$. The zeros
+$2,3,\dots,n$ of $P$ are simple. So they are zeros of $Q$, because otherwise $R$ would change its sign. Hence
+$Q(z)=(z-c)(z-2)\cdots(z-n)$ with a real number $c$ and $R(z)=z/(z-c)$, and $c\le0$ because $R$ has no pole on $(0,\infty)$. Suppose
+that $c<0$. Then $f_Q(x)/x=F_n(x)/(x-c)\to0$ for $x\to0$. But $f_Q$ is concave and not negative, so $f_Q(x)/x$ does not increase.
+It follows that $f_Q=0$, a contradiction. So $c=0$. Conversely, $F_n$ is a Bernstein function by Theorem~\ref{thm:main}. This
+proves (b).\qed
+
+\section{Programs and a question}\label{sec:programs}
+
+Two programs in Python accompany the paper. The proofs do not depend on them. The first one, \file{verify.py}, tests
+Theorem~\ref{thm:formula} at integers $z$, where both sides are rational combinations of logarithms of integers, and the algebra
+of Theorem~\ref{thm:all} in exact arithmetic, and it computes the integral of Theorem~\ref{thm:main} for $n\le4$ numerically.
+The second one, \file{second\_check.py}, shares no code with it. It computes $\log G_n$ from \eqref{eq:def} alone and looks for
+negative imaginary parts of $f_Q$ in $\HH$ for $n\le6$.
+
+For $n=1$ Pedersen \cite{Pe2} replaced the zeros $-1,-2,\dots$ of $1/\Gamma(z+1)$ by other negative numbers and found a condition
+under which one still gets a Pick function.
+
+\emph{Question.} Let $n\ge2$, and let $N(t)$ be the number of elements $\le t$ of a sequence of positive numbers. Suppose that
+$N(t)/t^n$ is bounded and that the integral converges. When is
+\[
+  \frac{z-1}{\Log z}\int_0^\infty\frac{N(t)}{t(t+1)\cdots(t+n)}\,\frac{dt}{t+z}
+\]
+a Pick function?
+
+\section*{Acknowledgments}
+
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full
+responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BP1} C. Berg and H. L. Pedersen, A completely monotone function related to the gamma function, J. Comput. Appl. Math.
+\href{https://doi.org/10.1016/S0377-0427(00)00644-0}{133 (2001), 219-230}.
+
+\bibitem{BP2} C. Berg and H. L. Pedersen, Pick functions related to the gamma function, Rocky Mountain J. Math.
+\href{https://doi.org/10.1216/rmjm/1030539684}{32 (2002), 507-525}.
+
+\bibitem{BP3} C. Berg and H. L. Pedersen, A one-parameter family of Pick functions defined by the gamma function and related to the
+volume of the unit ball in $n$-space, Proc. Amer. Math. Soc. 139 (2011), 2121-2132,
+\href{https://arxiv.org/abs/0912.2185}{arXiv:0912.2185}.
+
+\bibitem{DPS} S. Das, H. L. Pedersen and A. Swaminathan, Pick functions related to the triple gamma function, J. Math. Anal. Appl.
+\href{https://doi.org/10.1016/j.jmaa.2017.05.080}{455 (2017), 1124-1138}.
+
+\bibitem{DS} S. Das and A. Swaminathan, Pick functions related to the multiple gamma functions of order $n$, preprint, 2016,
+\href{https://arxiv.org/abs/1601.03167v1}{arXiv:1601.03167v1}.
+
+\bibitem{Pe1} H. L. Pedersen, The double gamma function and related Pick functions, J. Comput. Appl. Math.
+\href{https://doi.org/10.1016/S0377-0427(02)00604-0}{153 (2003), 361-369}.
+
+\bibitem{Pe2} H. L. Pedersen, Pick functions related to entire functions having negative zeros, Electron. Trans. Numer. Anal.
+\href{https://etna.ricam.oeaw.ac.at/vol.27.2007/pp94-112.dir/pp94-112.pdf}{27 (2007), 94-112}.
+
+\bibitem{Vi} M.-F. Vign\'eras, L'\'equation fonctionnelle de la fonction z\^eta de Selberg du groupe modulaire
+$\mathrm{PSL}(2,\mathbb Z)$, Ast\'erisque 61 (1979), 235-249.
+
+\end{thebibliography}
+
+\end{document}

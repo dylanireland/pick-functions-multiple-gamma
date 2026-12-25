@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Multiple gamma functions, Pick functions and Bernstein functions"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  S. Das and A. Swaminathan conjectured in 2016 that log G_n(z+1) / (z^n Log z) is a Pick function for the multiple gamma
+  function G_n of every order n, and asked whether it is a Bernstein function. This repository has a paper that finds all
+  polynomials Q of degree n for which log G_n(z+1) / (Q(z) Log z) is a Pick function, and the only one for which it is a
+  Bernstein function, and two programs that check the statements. Not peer reviewed. The programs are under the MIT
+  License. The paper and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - multiple gamma function
+  - Barnes G-function
+  - Pick function
+  - complete Bernstein function
