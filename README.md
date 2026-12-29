@@ -62,7 +62,7 @@ for 28000 polynomials, and computes an integral formula numerically for n = 1, 2
     python3 second_check.py
 
 This takes a few seconds, too. It shares no code with the first program, computes log G_n in another way, and looks for points
-in the upper half plane where the quotient has a negative imaginary part. Both programs run on GitHub after every change.
+in the upper half plane where the quotient has a negative imaginary part.
 
 That the statements hold for all orders rests on the proofs in the paper, not on the programs.
 
