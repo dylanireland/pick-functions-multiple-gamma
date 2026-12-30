@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.11762](https://hexagonmath.org/2612.11762).
 
 In 2016 S. Das and A. Swaminathan made a conjecture about the multiple gamma functions [1]. The paper in this repository,
 [paper.tex](paper.tex), shows for which orders it is true, and what is true instead for the others.
