@@ -70,6 +70,10 @@ That the statements hold for all orders rests on the proofs in the paper, not on
 
 - The conjecture and the question on Bernstein functions are in [1]. The cases n = 1 and n = 2 are due to Berg and Pedersen, and
   to Pedersen. The failure for n = 3 and another repair for n = 3, in which a term is subtracted, are in [2].
+- On 31 December 2026, six days after this repository was made public, K. Itsuwa posted [another
+  disproof](https://github.com/Kokyrt/math-results-2026/blob/main/decade-old-conjectures-2026/papers/das_swaminathan_holomorphic.tex)
+  of the conjecture, for those n >= 3 for which the derivative of log G_n at 1 is not 0. The main formula of the paper here shows
+  that this is so for every n.
 - The contour integral in the proof is the method of [3].
 - Not settled here: what happens if the zeros -1, -2, -3, ... behind the gamma functions are replaced by other negative numbers.
   Pedersen has a result for n = 1 [4].
